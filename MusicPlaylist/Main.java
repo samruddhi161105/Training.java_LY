@@ -6,7 +6,7 @@ public class Main {
 
         Playlist p = new Playlist();
 
-        p.displayPlaylist();
+        p.displayPlaylist(); 
 
         p.addAtBeginning("Senorita");
         p.addAtEnd("Hymn For The Weekend");
