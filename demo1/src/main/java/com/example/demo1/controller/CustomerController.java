@@ -1,8 +1,8 @@
 package com.example.demo1.controller;
 
+
 import com.example.demo1.entity.Customer;
 import com.example.demo1.service.CustomerService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,8 +11,12 @@ import java.util.List;
 @RequestMapping("/customers")
 public class CustomerController {
 
-    @Autowired
-    private CustomerService service;
+    private final CustomerService service;
+
+    public CustomerController(CustomerService service) {
+        this.service = service;
+    }
+
 
     @GetMapping
     public List<Customer> getAllCustomers() {
@@ -41,6 +45,16 @@ public class CustomerController {
 
     @GetMapping("/age/{age}")
     public List<Customer> getCustomersAboveAge(@PathVariable int age) {
-        return service.getCustomersAboveAge(age);
+        return service.getCustomerByAge(age);
     }
+
+    @PostMapping("/list")
+    public List<Customer> saveCustomers(@RequestBody List<Customer> customers) {
+        return service.saveCustomerList(customers);
+    }
+
+//    @PostMapping("/list")
+//    public List<Customer> addCustomers(@RequestBody List<Customer> customers) {
+//        return service.addCustomers(customers);
+//    }
 }

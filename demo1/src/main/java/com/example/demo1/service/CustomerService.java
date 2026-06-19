@@ -2,7 +2,6 @@ package com.example.demo1.service;
 
 import com.example.demo1.entity.Customer;
 import com.example.demo1.repository.CustomerRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,8 +9,11 @@ import java.util.List;
 @Service
 public class CustomerService {
 
-    @Autowired
-    private CustomerRepository repository;
+    private final CustomerRepository repository;
+
+    public CustomerService(CustomerRepository repository) {
+        this.repository = repository;
+    }
 
     public List<Customer> getAllCustomers() {
         return repository.findAll();
@@ -33,7 +35,16 @@ public class CustomerService {
         return repository.findByCity(city);
     }
 
-    public List<Customer> getCustomersAboveAge(int age) {
+    public List<Customer> getCustomerByAge(int age) {
         return repository.findByAgeGreaterThan(age);
     }
+
+    public List<Customer> saveCustomerList(List<Customer> customers) {
+        return repository.saveAll(customers);
+    }
+
+    public List<Customer> addCustomers(List<Customer> customers) {
+        return repository.saveAll(customers);
+    }
+
 }
